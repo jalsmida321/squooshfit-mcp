@@ -33,3 +33,4 @@ jobs:
       - run: npm --prefix mcp ci
       - run: npm --prefix mcp test
       - run: npm --prefix mcp run demo
+      - run: npm --prefix mcp run pack:release

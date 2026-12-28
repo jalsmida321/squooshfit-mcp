@@ -1,6 +1,6 @@
 # SquooshFit MCP
 
-[English](README.md) · 简体中文
+[English](README.md) · 简体中文 · [npm](https://www.npmjs.com/package/squooshfit-mcp)
 
 告诉 AI 助手图片要压到多大，SquooshFit 就会调用 [Squoosh](https://github.com/GoogleChromeLabs/squoosh) 的编码器，在本机压缩图片、核对文件大小，再另存一份。原图保持不变。
 
@@ -13,53 +13,30 @@
 
 这张图的体积**减少了 93.86%**，分辨率仍为 706 × 1442。点击图片可以查看原尺寸效果。实际压缩率取决于图片内容和画质。
 
-## 快速体验
+## 从 npm 安装
 
-准备好 **Node.js 22.12 或更高版本**和 npm。MCP 的依赖独立放在 `mcp/` 目录下，在终端执行以下命令即可。
+准备好 **Node.js 22.12 或更高版本**和 npm。[npm 安装包](https://www.npmjs.com/package/squooshfit-mcp) 已包含四种 Squoosh 编码器，无需克隆仓库或配置 API 密钥。
 
-```sh
-git clone --depth 1 https://github.com/jalsmida321/squooshfit-mcp.git
-cd squooshfit-mcp
-npm --prefix mcp ci
-npm --prefix mcp run demo
-```
-
-[演示脚本](mcp/examples/demo.mjs) 会启动 MCP 客户端和服务端，通过 stdio 压缩上面的示例截图。结果保存在 `.tmp/` 下的新目录中，终端会显示输出路径、画质和压缩前后的字节数。无需 API 密钥或浏览器。
-
-## 接入 AI 助手
-
-### Codex
-
-在仓库根目录运行适合你系统的命令，注册后新开一个对话。
-
-**macOS / Linux**
+**Codex** 用户运行一次以下命令，注册后新开一个对话。
 
 ```sh
-codex mcp add squooshfit -- node "$PWD/mcp"
+codex mcp add squooshfit -- npx -y squooshfit-mcp@1.0.0
 ```
 
-**Windows PowerShell**
-
-```powershell
-codex mcp add squooshfit -- node (Resolve-Path ./mcp).Path
-```
-
-### 其他支持 stdio 的客户端
-
-把下面的条目合并到客户端的 MCP 配置中。将示例路径改为本机 `mcp` 目录的绝对路径。请保留整个仓库，服务启动后还会从 `codecs/` 加载 WebAssembly 文件。
+**其他支持 stdio 的客户端**可将以下条目合并到 MCP 配置中。
 
 ```json
 {
   "mcpServers": {
     "squooshfit": {
-      "command": "node",
-      "args": ["/absolute/path/to/squooshfit-mcp/mcp"]
+      "command": "npx",
+      "args": ["-y", "squooshfit-mcp@1.0.0"]
     }
   }
 }
 ```
 
-Windows 的 JSON 路径可以写成 `C:/tools/squooshfit-mcp/mcp`。如果客户端找不到 `node`，运行 `node -p "process.execPath"`，把输出的可执行文件路径填入 `command`。
+给助手一张本地图片的绝对路径，请它调用 `compress_image`。首次启动会下载包和依赖。服务通过 stdio 等待客户端消息，直接在终端启动时没有输出是正常的。
 
 ## 调用 `compress_image`
 
@@ -98,7 +75,18 @@ Windows 的 JSON 路径可以写成 `C:/tools/squooshfit-mcp/mcp`。如果客户
 | --- | --- |
 | `EEXIST` | 换一个未被占用的 `outputPath`，服务会拒绝覆盖已有文件。 |
 | `Cannot meet targetBytes` | 提高体积上限，或明确指定更小的最大宽高。 |
-| 客户端无法启动服务 | 核对 `node -v` 和绝对路径。重新执行 `npm --prefix mcp ci`，确保安装开发依赖和可选依赖。 |
+| 客户端无法启动服务 | 检查 `node -v` 和 `npx -v`。若 Windows 客户端无法直接启动 `npx`，请将 `command` 改为 `cmd`，并将 `args` 改为 `["/c", "npx", "-y", "squooshfit-mcp@1.0.0"]`。 |
+
+## 从源码运行演示
+
+```sh
+git clone --depth 1 https://github.com/jalsmida321/squooshfit-mcp.git
+cd squooshfit-mcp
+npm --prefix mcp ci
+npm --prefix mcp run demo
+```
+
+[演示脚本](mcp/examples/demo.mjs) 会启动 MCP 客户端和服务端，通过 stdio 压缩上面的示例截图。结果保存在 `.tmp/` 下的新目录中，终端会显示输出路径、画质和压缩前后的字节数。无需 API 密钥或浏览器。
 
 ## 参与开发
 

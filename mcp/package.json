@@ -15,7 +15,8 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node build-assets.mjs",
+    "pack:release": "npm run build -- --package && npm pack ./.tmp/package --pack-destination .tmp",
     "prepare": "npm run build",
     "start": "node .",
     "demo": "node examples/demo.mjs",
@@ -29,5 +30,15 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typescript": "~5.9.3"
-  }
+  },
+  "mcpName": "io.github.jalsmida321/squooshfit-mcp",
+  "bin": {
+    "squooshfit-mcp": "build/mcp/server.js"
+  },
+  "files": ["build", "licenses"],
+  "homepage": "https://github.com/jalsmida321/squooshfit-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/jalsmida321/squooshfit-mcp/issues"
+  },
+  "keywords": ["mcp", "mcp-server", "squoosh", "image-compression", "webp", "avif", "mozjpeg", "oxipng"]
 }

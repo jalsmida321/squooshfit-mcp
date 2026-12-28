@@ -1,6 +1,6 @@
 # SquooshFit MCP
 
-English · [简体中文](README.zh-CN.md)
+English · [简体中文](README.zh-CN.md) · [npm](https://www.npmjs.com/package/squooshfit-mcp)
 
 Give your AI agent a file size limit. SquooshFit uses [Squoosh](https://github.com/GoogleChromeLabs/squoosh) codecs to compress a local image, checks the encoded size, and saves a new file. The original stays untouched.
 
@@ -13,53 +13,30 @@ Give your AI agent a file size limit. SquooshFit uses [Squoosh](https://github.c
 
 **93.86% smaller** at 706 × 1442 pixels. Open either image to compare at full size. Results vary by image and quality.
 
-## Try it
+## Install from npm
 
-Use **Node.js 22.12+** and npm. The MCP server has its own dependencies in `mcp/`. Run these commands from a terminal.
+Use **Node.js 22.12+** with npm. The [npm package](https://www.npmjs.com/package/squooshfit-mcp) includes all four Squoosh encoders. You can run it without cloning the repository or setting up an API key.
 
-```sh
-git clone --depth 1 https://github.com/jalsmida321/squooshfit-mcp.git
-cd squooshfit-mcp
-npm --prefix mcp ci
-npm --prefix mcp run demo
-```
-
-The [demo](mcp/examples/demo.mjs) starts a real MCP client and server over stdio. It compresses the screenshot above into a new directory under `.tmp/` and prints the output path, quality and byte counts. No API key or browser is required.
-
-## Connect your agent
-
-### Codex
-
-Run one of the following from the repository root. Use a new session after registering the server.
-
-**macOS / Linux**
+**Codex** — run this once, then start a new session.
 
 ```sh
-codex mcp add squooshfit -- node "$PWD/mcp"
+codex mcp add squooshfit -- npx -y squooshfit-mcp@1.0.0
 ```
 
-**Windows PowerShell**
-
-```powershell
-codex mcp add squooshfit -- node (Resolve-Path ./mcp).Path
-```
-
-### Other stdio clients
-
-Merge the entry into your client's MCP configuration. Replace the example path with the absolute path to the cloned `mcp` directory. Keep the repository in place so the server can load its WebAssembly files from `codecs/`.
+**Other stdio clients** — merge this entry into your client's MCP configuration.
 
 ```json
 {
   "mcpServers": {
     "squooshfit": {
-      "command": "node",
-      "args": ["/absolute/path/to/squooshfit-mcp/mcp"]
+      "command": "npx",
+      "args": ["-y", "squooshfit-mcp@1.0.0"]
     }
   }
 }
 ```
 
-On Windows, a path such as `C:/tools/squooshfit-mcp/mcp` works in JSON. If the client cannot find `node`, set `command` to the executable path printed by `node -p "process.execPath"`.
+Give your agent an absolute path to a local image and ask it to use `compress_image`. The first run downloads the package and its dependencies. The server waits for messages over stdio, so a quiet terminal is normal.
 
 ## Use `compress_image`
 
@@ -98,7 +75,18 @@ The tool returns `outputPath`, `format`, `width`, `height`, `quality` when appli
 | --- | --- |
 | `EEXIST` | Choose a fresh `outputPath`. The server refuses to overwrite any file. |
 | `Cannot meet targetBytes` | Raise the limit or explicitly allow smaller dimensions. |
-| Client cannot start the server | Check `node -v` and the absolute path. Run `npm --prefix mcp ci` again with development and optional dependencies enabled. |
+| Client cannot start the server | Check `node -v` and `npx -v`. On Windows, if your client cannot launch `npx` directly, use `cmd` with `args` set to `["/c", "npx", "-y", "squooshfit-mcp@1.0.0"]`. |
+
+## Run the demo from source
+
+```sh
+git clone --depth 1 https://github.com/jalsmida321/squooshfit-mcp.git
+cd squooshfit-mcp
+npm --prefix mcp ci
+npm --prefix mcp run demo
+```
+
+The [demo](mcp/examples/demo.mjs) starts a real MCP client and server over stdio. It compresses the screenshot above into a new directory under `.tmp/` and prints the output path, quality and byte counts. No API key or browser is required.
 
 ## Development
 

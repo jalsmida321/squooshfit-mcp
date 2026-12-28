@@ -15,7 +15,7 @@ if (!('self' in globalThis)) {
 
 // Compiled under mcp/build/mcp. Load the original binaries on first use.
 function wasm(path: string) {
-  return readFileSync(new URL('../../../codecs/' + path, import.meta.url));
+  return readFileSync(new URL('../codecs/' + path, import.meta.url));
 }
 
 function options(name: string) {
