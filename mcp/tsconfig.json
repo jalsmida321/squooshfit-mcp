@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "paths": { "codecs/*": ["../codecs/*"] },
+    "rootDir": "..",
+    "outDir": "build",
+    "allowJs": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmitOnError": true
+  },
+  "include": [
+    "*.ts",
+    "../emscripten-types.d.ts",
+    "../codecs/webp/enc/webp_enc.js",
+    "../codecs/mozjpeg/enc/mozjpeg_enc.js",
+    "../codecs/avif/enc/avif_enc.js",
+    "../codecs/oxipng/pkg/squoosh_oxipng.js"
+  ]
+}

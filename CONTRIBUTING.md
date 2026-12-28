@@ -1,23 +1,15 @@
-# How to Contribute
+# Contributing to SquooshFit MCP
 
-We'd love to accept your patches and contributions to this project. There are
-just a few small guidelines you need to follow.
+[Open an issue](https://github.com/jalsmida321/squooshfit-mcp/issues) in English or Chinese. For a bug, include the operating system, Node.js version, MCP client, sanitized arguments and expected result. Use a public sample or the built-in demo. Remove private paths and image metadata before sharing anything.
 
-## Contributor License Agreement
+For a pull request, target the `dev` branch of `jalsmida321/squooshfit-mcp`. Follow the [source guide](mcp/README.md), run `npm --prefix mcp test` and update both READMEs when behavior changes. Keep server logs on stderr.
 
-Contributions to this project must be accompanied by a Contributor License
-Agreement. You (or your employer) retain the copyright to your contribution,
-this simply gives us permission to use and redistribute your contributions as
-part of the project. Head over to <https://cla.developers.google.com/> to see
-your current agreements on file or to sign a new one.
+For changes intended for the upstream Squoosh web app, see the [upstream contribution guide](docs/CONTRIBUTING-SQUOOSH.md).
 
-You generally only need to submit a CLA once, so if you've already submitted one
-(even if it was for a different project), you probably don't need to do it
-again.
+## 参与贡献
 
-## Code reviews
+欢迎使用中文或英文[提交问题](https://github.com/jalsmida321/squooshfit-mcp/issues)。反馈故障时，请提供操作系统、Node.js 版本、MCP 客户端、脱敏后的调用参数和预期结果。尽量用公开图片或内置示例复现，分享前请移除私人路径和图片元数据。
 
-All submissions, including submissions by project members, require review. We
-use GitHub pull requests for this purpose. Consult
-[GitHub Help](https://help.github.com/articles/about-pull-requests/) for more
-information on using pull requests.
+请向 `jalsmida321/squooshfit-mcp` 的 `dev` 分支提交拉取请求。根据[源码导读](mcp/README.md)运行 `npm --prefix mcp test`，功能变化时同步更新中英文文档。服务端日志请写入标准错误。
+
+如果要向上游网页应用贡献代码，请阅读 [Squoosh 上游贡献指南](docs/CONTRIBUTING-SQUOOSH.md)。

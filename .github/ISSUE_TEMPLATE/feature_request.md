@@ -1,18 +1,12 @@
 ---
-name: Feature request
-about: Suggest an idea for this project
-labels: 
-
+name: Feature request / 功能建议
+about: Suggest an improvement to SquooshFit MCP / 改进 SquooshFit MCP
 ---
 
-**Is your feature request related to a problem? Please describe.**
-A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]
+## Use case / 使用场景
 
-**Describe the solution you'd like**
-A clear and concise description of what you want to happen.
+<!-- What task would you like the agent to complete? 希望助手完成什么任务？ -->
 
-**Does other service/app have this feature?**
-Add any service you know/use that has this feature (We want to know for research)
+## Expected behavior / 期望行为
 
-**Additional context**
-Add any other context or screenshots about the feature request here.
+<!-- An example prompt or tool call is welcome. 可以附上示例提示词或工具参数。 -->

@@ -1,36 +1,23 @@
 ---
-name: Bug report
-about: Something is not working as expected
-labels: 
-
+name: Bug report / 故障反馈
+about: Report an MCP or image compression problem / 反馈 MCP 调用或压缩问题
 ---
 
-**Before you start**
-Please take a look at the [FAQ](https://github.com/GoogleChromeLabs/squoosh/wiki/FAQ) as well as the already opened issues! If nothing fits your problem, go ahead and fill out the following template:
+## What went wrong? / 遇到了什么问题？
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+<!-- Describe the expected and actual results. 请描述预期结果和实际结果。 -->
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+## Steps to reproduce / 复现步骤
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+<!-- Include sanitized arguments, errors and whether the demo runs.
+请提供脱敏后的参数、错误信息，以及内置演示能否正常运行。 -->
 
-**Version:**
- - OS w/ version: [e.g. iOS 12]
- - Browser w/ version [e.g. Chrome 70]
- - Node version: [e.g. 10.11.0]
- - npm version: [e.g. 6.4.1]
+## Environment / 运行环境
 
-**Is your issue related to the quality of image compression?**
-Please attach original and output images (you can drag & drop to attach). 
-- Original image 
-- Output image from Squoosh
+- OS / 操作系统
+- Node.js (node -v)
+- MCP client / 客户端
+- SquooshFit version / 版本
 
-**Additional context, screenshots, screencasts**
-Add any other context about the problem here.
+<!-- Use public samples. Remove private paths and image metadata.
+请使用公开样图，移除私人路径和图片元数据。 -->

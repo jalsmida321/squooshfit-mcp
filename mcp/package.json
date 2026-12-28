@@ -1,0 +1,33 @@
+{
+  "name": "squooshfit-mcp",
+  "version": "1.0.0",
+  "description": "Local image compression for MCP agents using Squoosh codecs and byte limits.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jalsmida321/squooshfit-mcp.git",
+    "directory": "mcp"
+  },
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "build/mcp/server.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "start": "node .",
+    "demo": "node examples/demo.mjs",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "~5.9.3"
+  }
+}
