@@ -1,6 +1,6 @@
 # SquooshFit MCP
 
-[English](README.md) · 简体中文 · [npm](https://www.npmjs.com/package/squooshfit-mcp)
+[English](README.md) · 简体中文 · [项目官网](https://compress100.com/mcp) · [在线压缩图片](https://compress100.com/) · [npm](https://www.npmjs.com/package/squooshfit-mcp)
 
 告诉 AI 助手图片要压到多大，SquooshFit 就会调用 [Squoosh](https://github.com/GoogleChromeLabs/squoosh) 的编码器，在本机压缩图片、核对文件大小，再另存一份。原图保持不变。
 

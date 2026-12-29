@@ -36,7 +36,7 @@
     "squooshfit-mcp": "build/mcp/server.js"
   },
   "files": ["build", "licenses"],
-  "homepage": "https://github.com/jalsmida321/squooshfit-mcp#readme",
+  "homepage": "https://compress100.com/mcp",
   "bugs": {
     "url": "https://github.com/jalsmida321/squooshfit-mcp/issues"
   },

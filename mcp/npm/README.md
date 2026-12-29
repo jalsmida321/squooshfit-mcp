@@ -1,6 +1,6 @@
 # SquooshFit MCP
 
-[English guide](https://github.com/jalsmida321/squooshfit-mcp#readme) · [简体中文](https://github.com/jalsmida321/squooshfit-mcp/blob/dev/README.zh-CN.md)
+[English guide](https://github.com/jalsmida321/squooshfit-mcp#readme) · [简体中文](https://github.com/jalsmida321/squooshfit-mcp/blob/dev/README.zh-CN.md) · [Website](https://compress100.com/mcp) · [Online image compressor](https://compress100.com/)
 
 > Save this screenshot as a WebP under 100 KB. Keep its dimensions and leave the original alone.
 

@@ -1,6 +1,6 @@
 # SquooshFit MCP
 
-English · [简体中文](README.zh-CN.md) · [npm](https://www.npmjs.com/package/squooshfit-mcp)
+English · [简体中文](README.zh-CN.md) · [Website](https://compress100.com/mcp) · [Online image compressor](https://compress100.com/) · [npm](https://www.npmjs.com/package/squooshfit-mcp)
 
 Give your AI agent a file size limit. SquooshFit uses [Squoosh](https://github.com/GoogleChromeLabs/squoosh) codecs to compress a local image, checks the encoded size, and saves a new file. The original stays untouched.
 
